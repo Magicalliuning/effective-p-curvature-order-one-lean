@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EffectivePCurvature.effective_kronecker_of_lcm_bound",
+    "EffectivePCurvature.effective_kronecker_unconditional",
+    "EffectivePCurvature.kronecker_splitting_theorem",
+    "EffectivePCurvature.splits_rat_roots_imp_rat_coeffs",
+    "EffectivePCurvature.rothsteinTragerOver_eq_prod_residues",
+    "EffectivePCurvature.rothsteinTrager_leadingCoeff",
+    "EffectivePCurvature.pCurvatureOrderOne_eq_zero_iff_rothsteinTrager_splits",
+    "EffectivePCurvature.hasAlgebraicSolution_iff_rothsteinTrager_splits",
+    "EffectivePCurvature.effective_p_curvature_order_one_of_lcm_bound",
+    "EffectivePCurvature.effective_p_curvature_order_one_unconditional",
+    "EffectivePCurvature.not_hasAlgebraicSolution_of_non_fuchsian"
+  ],
+  "definition_names": []
+}

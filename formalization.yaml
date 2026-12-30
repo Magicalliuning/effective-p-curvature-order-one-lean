@@ -1,0 +1,175 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Effective Kronecker Theorem and Order-One p-Curvature Conjecture (arXiv:2510.00892v4)"
+  description: >-
+    Self-contained pure-Mathlib Lean 4 (v4.35.0) formalization of Florian Fürnsinn and
+    Lucas Pannier's effective version of Kronecker's theorem on the splitting of polynomials
+    and the effective p-curvature conjecture for first-order linear differential equations
+    (arXiv:2510.00892v4). Implements the exact Hermite–Padé / Lagrange interpolation construction
+    (correcting the sign/factor transcription typo in eqs. (4)–(5) of v4), Robbins' Stirling bound,
+    Euler sine-product bounds on Ω_{M,N}(α), elementary Newton-lifting p-adic binomial denominator
+    bounds, the Rothstein–Trager resultant theorem, Jacobson's order-one p-curvature formula,
+    and Liouville's minimal-polynomial logarithmic-derivative characterization of algebraic solutions.
+    Proves both the exact parametric Theorem 1 & Theorem 2 for any C₀ ≥ 2.826 satisfying
+    lcm(1, ..., N) ≤ C₀^N (specializing verbatim to Rosser–Schoenfeld C₀ = 2.826) and 100%
+    unconditional pure-Mathlib versions with C₀ = 18 via Mathlib's Chebyshev ψ bound.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.AG"
+  msc2020:
+    - "12H25"
+    - "11R09"
+    - "11J91"
+    - "14F30"
+
+sources:
+  - title: "An Effective Version of Kronecker's Theorem on the Splitting of Polynomials and the p-Curvature Conjecture for First-Order Differential Equations"
+    authors:
+      - "Florian Fürnsinn"
+      - "Lucas Pannier"
+    id: "arXiv:2510.00892v4"
+    type: "article"
+    location: "Theorem 1, Theorem 2, Proposition prop:TFAE0, Proposition prop:TFAEp, Proposition prop:Put, Proposition prop:Qb, Theorem thm:RTres, Lemma lem:binomred, Proposition prop:DNMbound, Proposition prop:smaller1"
+    relationship: "formalizes"
+    note: >-
+      Formalizes all mathematical main theorems (Theorem 1, Theorem 2 including the non-Fuchsian
+      otherwise branch, classical Kronecker corollary, Rothstein–Trager resultant characterization,
+      order-one p-curvature vanishing criteria, and Vieta rationality prop:Qb) completely
+      unconditionally in pure Mathlib v4.35.0. Algorithmic bit-complexity bounds (Section 5) are
+      out of scope. Also corrects a transcription error in eqs. (4)–(5) of arXiv:2510.00892v4
+      using the exact Lagrange interpolation basis on {i α + h} and verifies a tighter r_n exponent
+      6MN + 3M + N ≤ 6MN + 5M + N.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/Magicalliuning/p-curvature-linear-ode-lean"
+    relationship: "builds-on"
+    note: >-
+      Companion formalization of linear ODE p-curvature algebraicity, linear Lam–Litt, and
+      Beukers–Heckman / Schwarz 2F1 hypergeometric algebraicity on Lean v4.35.0.
+
+status:
+  scope: >-
+    All 11 target theorems (Theorem 1 parametric for C₀ ≥ 2.826 and unconditional C₀ = 18;
+    classical Kronecker splitting theorem; Vieta rationality prop:Qb; Rothstein–Trager resultant
+    thm:RTres and leading coefficient Δ_b; order-one p-curvature criteria prop:TFAEp & prop:Put;
+    characteristic-zero algebraic solution characterization prop:TFAE0; Theorem 2 parametric for
+    C₀ ≥ 2.826, unconditional C₀ = 18, and non-Fuchsian otherwise branch) are locally
+    kernel-checked on Lean 4.35.0 pure Mathlib with zero sorry and standard axioms only.
+    Section 5 bit-complexity estimates are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "EffectivePCurvature.effective_kronecker_of_lcm_bound"
+      file: "EffectivePCurvature/EffectiveKronecker.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "EffectivePCurvature.effective_kronecker_unconditional"
+      file: "EffectivePCurvature/EffectiveKronecker.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "EffectivePCurvature.effective_p_curvature_order_one_of_lcm_bound"
+      file: "EffectivePCurvature/OrderOneODE.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "EffectivePCurvature.effective_p_curvature_order_one_unconditional"
+      file: "EffectivePCurvature/OrderOneODE.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "EffectivePCurvature.not_hasAlgebraicSolution_of_non_fuchsian"
+      file: "EffectivePCurvature/OrderOneODE.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gemini-4-neon-xhigh"
+      framework: "Antigravity"
+      tool_setup: "Lean 4.35.0 + Mathlib v4.35.0 (56a00585) pure-Mathlib module build"
+  notes: "All 5 library modules, EffectivePCurvature, Challenge, Solution, and all 11 axiom reports are locally kernel-checked on Lean 4.35.0 with zero sorry and standard axioms only."
+
+fidelity:
+  divergences: >-
+    1. Theorem 1 and Theorem 2 require complex root radius bound B ≥ 1 (explicitly needed for
+    N = ⌈6.076 B M⌉ ≥ 1 when all roots lie inside the unit disk) and test primes p ≤ σ (matching
+    Lemma lem:binomred(4) and Algorithm 1 of v4).
+    2. For C₀ = 2.826 (Rosser–Schoenfeld 1962 Theorem 12), effective_kronecker_of_lcm_bound and
+    effective_p_curvature_order_one_of_lcm_bound take the lcm bound ∀ N, lcm(1..N) ≤ C₀^N as an
+    explicit hypothesis; effective_kronecker_unconditional and effective_p_curvature_order_one_unconditional
+    discharge it completely unconditionally in pure Mathlib with C₀ = 18.
+    3. Section 5 computational bit-complexity estimates are not included.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Magicalliuning"
+  notes: "Audited for exact statement alignment, mathematical soundness (including fixing eqs. (4)–(5) of v4), zero sorry, zero native_decide, and standard axioms only."
+
+alignment:
+  namespace: "EffectivePCurvature"
+  statements:
+    - source: "arXiv:2510.00892v4 Theorem 1 (parametric in C₀ ≥ 2.826)"
+      lean: "EffectivePCurvature.effective_kronecker_of_lcm_bound"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact Theorem 1 bound with C₀ ≥ 2.826 (specializing verbatim to C₀ = 2.826)."
+    - source: "arXiv:2510.00892v4 Theorem 1 (unconditional C₀ = 18)"
+      lean: "EffectivePCurvature.effective_kronecker_unconditional"
+      module: "Challenge"
+      status: "proved"
+      note: "100% unconditional pure-Mathlib proof via Chebyshev.psi_le."
+    - source: "Kronecker's splitting theorem (Theorem thm:Kronecker)"
+      lean: "EffectivePCurvature.kronecker_splitting_theorem"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional corollary using Cauchy's root radius bound."
+    - source: "arXiv:2510.00892v4 Proposition prop:Qb"
+      lean: "EffectivePCurvature.splits_rat_roots_imp_rat_coeffs"
+      module: "Challenge"
+      status: "proved"
+      note: "Monic normalized polynomial with rational roots has rational coefficients."
+    - source: "arXiv:2510.00892v4 Theorem thm:RTres"
+      lean: "EffectivePCurvature.rothsteinTragerOver_eq_prod_residues"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact factorization of Rothstein–Trager resultant over simple-pole residues."
+    - source: "arXiv:2510.00892v4 Proposition prop:TFAEp & prop:Put"
+      lean: "EffectivePCurvature.pCurvatureOrderOne_eq_zero_iff_rothsteinTrager_splits"
+      module: "Challenge"
+      status: "proved"
+      note: "Jacobson order-one p-curvature vanishes iff Rothstein–Trager resultant splits mod p."
+    - source: "arXiv:2510.00892v4 Proposition prop:TFAE0"
+      lean: "EffectivePCurvature.hasAlgebraicSolution_iff_rothsteinTrager_splits"
+      module: "Challenge"
+      status: "proved"
+      note: "Genuine differential-algebraic characterization via Liouville minimal polynomial."
+    - source: "arXiv:2510.00892v4 Theorem 2 (parametric & unconditional + non-Fuchsian branch)"
+      lean: "EffectivePCurvature.effective_p_curvature_order_one_unconditional"
+      module: "Challenge"
+      status: "proved"
+      note: "Full effective order-one p-curvature conjecture in pure Mathlib."
+
+acknowledgements: >-
+  Built on Mathlib4 (Lean v4.35.0). Formalizes the mathematical results of Florian Fürnsinn and
+  Lucas Pannier (arXiv:2510.00892v4), following the Hermite–Padé framework of Chudnovsky–Chudnovsky
+  (1985), Honda (1981), van der Put (1996), and Rothstein–Trager (1976).

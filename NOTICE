@@ -1,0 +1,6 @@
+This repository contains original Lean 4 formalization code by Magicalliuning (Apache-2.0)
+formalizing Florian Fürnsinn and Lucas Pannier, "An Effective Version of Kronecker's Theorem
+on the Splitting of Polynomials and the p-Curvature Conjecture for First-Order Differential
+Equations" (arXiv:2510.00892v4), with the corrected Lagrange–Hermite–Padé identity in powers
+of (1 - z) and both the exact parametric bound (for any Chebyshev constant C₀ ≥ 2.826) and a
+fully unconditional pure-Mathlib specialization (C₀ = 18).

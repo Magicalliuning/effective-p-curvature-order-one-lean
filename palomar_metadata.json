@@ -1,0 +1,35 @@
+{
+  "schema_version": "0.4",
+  "package_name": "effective_p_curvature_order_one_lean",
+  "repository": "https://github.com/Magicalliuning/effective-p-curvature-order-one-lean",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "license": "Apache-2.0",
+  "source_paper": {
+    "arxiv": "2510.00892v4",
+    "title": "An Effective Version of Kronecker's Theorem on the Splitting of Polynomials and the p-Curvature Conjecture for First-Order Differential Equations",
+    "authors": [
+      "Florian Fürnsinn",
+      "Lucas Pannier"
+    ]
+  },
+  "targets": [
+    "EffectivePCurvature.effective_kronecker_of_lcm_bound",
+    "EffectivePCurvature.effective_kronecker_unconditional",
+    "EffectivePCurvature.kronecker_splitting_theorem",
+    "EffectivePCurvature.splits_rat_roots_imp_rat_coeffs",
+    "EffectivePCurvature.rothsteinTragerOver_eq_prod_residues",
+    "EffectivePCurvature.rothsteinTrager_leadingCoeff",
+    "EffectivePCurvature.pCurvatureOrderOne_eq_zero_iff_rothsteinTrager_splits",
+    "EffectivePCurvature.hasAlgebraicSolution_iff_rothsteinTrager_splits",
+    "EffectivePCurvature.effective_p_curvature_order_one_of_lcm_bound",
+    "EffectivePCurvature.effective_p_curvature_order_one_unconditional",
+    "EffectivePCurvature.not_hasAlgebraicSolution_of_non_fuchsian"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sorry_count": 0
+}
