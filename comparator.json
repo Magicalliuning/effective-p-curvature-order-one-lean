@@ -14,5 +14,10 @@
     "EffectivePCurvature.effective_p_curvature_order_one_unconditional",
     "EffectivePCurvature.not_hasAlgebraicSolution_of_non_fuchsian"
   ],
-  "definition_names": []
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }

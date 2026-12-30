@@ -37,7 +37,7 @@ sources:
       - "Florian Fürnsinn"
       - "Lucas Pannier"
     id: "arXiv:2510.00892v4"
-    type: "article"
+    type: "paper"
     location: "Theorem 1, Theorem 2, Proposition prop:TFAE0, Proposition prop:TFAEp, Proposition prop:Put, Proposition prop:Qb, Theorem thm:RTres, Lemma lem:binomred, Proposition prop:DNMbound, Proposition prop:smaller1"
     relationship: "formalizes"
     note: >-
